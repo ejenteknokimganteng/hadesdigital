@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Hades Digital Store</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+background:#020617;
+color:white;
+overflow-x:hidden;
+}
+
+header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:15px;
+background:#0f172a;
+}
+
+.logo{
+font-size:20px;
+font-weight:bold;
+color:#38bdf8;
+}
+
+.search{
+padding:8px;
+border-radius:6px;
+border:none;
+}
+
+.container{
+padding:20px;
+}
+
+.products{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:15px;
+}
+
+.card{
+background:#0f172a;
+padding:15px;
+border-radius:12px;
+text-align:center;
+border:1px solid #1e293b;
+transition:0.3s;
+}
+
+.card:hover{
+transform:translateY(-5px);
+box-shadow:0 0 15px #38bdf8;
+}
+
+.price{
+color:#38bdf8;
+font-size:18px;
+font-weight:bold;
+margin:10px 0;
+}
+
+button{
+background:#22c55e;
+border:none;
+padding:10px 15px;
+border-radius:8px;
+font-weight:bold;
+cursor:pointer;
+}
+
+button:hover{
+background:#16a34a;
+}
+
+.testimoni{
+margin-top:40px;
+}
+
+.testi{
+background:#0f172a;
+padding:15px;
+border-radius:10px;
+margin-bottom:10px;
+border:1px solid #1e293b;
+}
+
+footer{
+text-align:center;
+padding:20px;
+margin-top:40px;
+background:#0f172a;
+color:#94a3b8;
+}
+
+.bubble{
+position:fixed;
+width:6px;
+height:6px;
+background:#38bdf8;
+border-radius:50%;
+animation:float linear infinite;
+opacity:0.6;
+}
+
+@keyframes float{
+0%{transform:translateY(100vh);}
+100%{transform:translateY(-10vh);}
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">⚡ Hades Digital</div>
+<input type="text" class="search" placeholder="Cari produk..." onkeyup="searchProduk(this.value)">
+</header>
+
+<div class="container">
+
+<h2>🛒 Produk Digital</h2>
+
+<div class="products">
+
+<div class="card">
+<h3>Preset Alight Motion</h3>
+<p>Preset edit video keren</p>
+<div class="price">Rp5.000</div>
+<a href="https://wa.me/6289512404469?text=Halo%20saya%20mau%20order%20Preset%20Alight%20Motion" target="_blank">
+<button>Order WhatsApp</button>
+</a>
+</div>
+
+<div class="card">
+<h3>Jasa Edit Video</h3>
+<p>Edit TikTok / AMV</p>
+<div class="price">Rp10.000</div>
+<a href="https://wa.me/6289512404469?text=Halo%20saya%20mau%20order%20Jasa%20Edit%20Video" target="_blank">
+<button>Order WhatsApp</button>
+</a>
+</div>
+
+<div class="card">
+<h3>Script Bot WhatsApp</h3>
+<p>Bot grup & bot store</p>
+<div class="price">Rp25.000</div>
+<a href="https://wa.me/6289512404469?text=Halo%20saya%20mau%20order%20Script%20Bot%20WhatsApp" target="_blank">
+<button>Order WhatsApp</button>
+</a>
+</div>
+
+<div class="card">
+<h3>Template Website</h3>
+<p>Website toko digital</p>
+<div class="price">Rp15.000</div>
+<a href="https://wa.me/6289512404469?text=Halo%20saya%20mau%20order%20Template%20Website" target="_blank">
+<button>Order WhatsApp</button>
+</a>
+</div>
+
+</div>
+
+<div class="testimoni">
+
+<h2>⭐ Testimoni</h2>
+
+<div class="testi">
+⭐⭐⭐⭐⭐ Presetnya keren banget! – Andi
+</div>
+
+<div class="testi">
+⭐⭐⭐⭐⭐ Edit video cepat & rapi – Rina
+</div>
+
+<div class="testi">
+⭐⭐⭐⭐⭐ Script bot work semua – Bayu
+</div>
+
+</div>
+
+</div>
+
+<footer>
+© 2026 Hades Digital Store
+</footer>
+
+<script>
+
+function searchProduk(input){
+
+let cards=document.querySelectorAll(".card")
+
+cards.forEach(card=>{
+
+let text=card.innerText.toLowerCase()
+
+if(text.includes(input.toLowerCase())){
+card.style.display="block"
+}else{
+card.style.display="none"
+}
+
+})
+
+}
+
+for(let i=0;i<30;i++){
+
+let bubble=document.createElement("div")
+bubble.className="bubble"
+
+bubble.style.left=Math.random()*100+"%"
+bubble.style.animationDuration=(5+Math.random()*10)+"s"
+
+document.body.appendChild(bubble)
+
+}
+
+</script>
+
+</body>
+</html>
